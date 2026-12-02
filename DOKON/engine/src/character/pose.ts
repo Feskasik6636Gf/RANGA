@@ -19,7 +19,7 @@ export const DEFAULT_POSE: Pose = {
   bIn_R: 0, bOut_R: 0, bIn_L: 0, bOut_L: 0, bRaise: 0,
   eyeOpen: 1, lidSlope: 0, lookX: 0, lookY: 0, pupil: 1,
   mW: 1, mH: 0.0, mCurve: 0.15, mRound: 0, mTeeth: 0, mTongue: 0, mOff: 0,
-  blush: 0, sweat: 0, tear: 0, vein: 0, sparkle: 0, blink: 0,
+  blush: 0.45, sweat: 0, tear: 0, vein: 0, sparkle: 0, blink: 0,
 };
 
 // ---------- ВЫРАЖЕНИЯ (лицо + немного осанки)
