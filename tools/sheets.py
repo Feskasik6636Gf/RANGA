@@ -54,9 +54,16 @@ for ci, c in cuts.iterrows():
             cut_win.setdefault(j, []).append(ci)
 cand_win = {}
 cand_ranges = []
+SHOT_LEVEL = ('пересвет', 'провал')
 for k, c in cand.iterrows():
     a = max(0, int(c.start_frame) - 3); b = min(N - 1, int(c.end_frame) + 3)
-    if b - a + 1 > 15:
+    t = str(c.type)
+    if t.startswith(SHOT_LEVEL):
+        m = (int(c.start_frame) + int(c.end_frame)) // 2
+        fr = [max(0, int(c.start_frame) + 1), m, max(0, int(c.end_frame) - 1)]
+    elif t.startswith('сильная смена'):
+        e = int(c.end_frame); fr = [j for j in range(e - 2, e + 2) if 0 <= j < N]
+    elif b - a + 1 > 15:
         # длинный кандидат: начало (8 кадров) + конец (7 кадров)
         fr = list(range(a, a + 8)) + list(range(b - 6, b + 1))
     else:
@@ -126,12 +133,21 @@ for k, fr in enumerate(cand_ranges):
         tl.append(np.zeros_like(tl[0]))
     blk = np.vstack([np.hstack(tl[r * 7:(r + 1) * 7]) for r in range(len(tl) // 7)])
     blocks.append(lab(blk, f'cand #{k + 1} {c.start_tc}-{c.end_tc}: {asc(c.type)} | {c.value} | {asc(c.note)[:60]}', h=18, scale=0.45, color=(0, 255, 255)))
-for s in range(0, len(blocks), 3):
-    bl = blocks[s:s + 3]
-    w = max(b.shape[1] for b in bl)
-    bl = [np.hstack([b, np.zeros((b.shape[0], w - b.shape[1], 3), np.uint8)]) if b.shape[1] < w else b for b in bl]
-    cv2.imwrite(os.path.join(odir, 'cand', f'{vid}_cand_{s // 3 + 1:03d}_{cand.iloc[s].start_tc.replace(":", "-")}.jpg'), np.vstack(bl), [cv2.IMWRITE_JPEG_QUALITY, 90])
+page, rows_used, first = [], 0, 0
+def flush(page, first):
+    global n_cand
+    if not page:
+        return
+    w = max(b.shape[1] for b in page)
+    bl = [np.hstack([b, np.zeros((b.shape[0], w - b.shape[1], 3), np.uint8)]) if b.shape[1] < w else b for b in page]
     n_cand += 1
+    cv2.imwrite(os.path.join(odir, 'cand', f'{vid}_cand_{n_cand:03d}_{cand.iloc[first].start_tc.replace(":", "-")}.jpg'), np.vstack(bl), [cv2.IMWRITE_JPEG_QUALITY, 90])
+for k, blk in enumerate(blocks):
+    r = (blk.shape[0] - 18) // (AH + 14)
+    if rows_used + r > 8:
+        flush(page, first); page, rows_used, first = [], 0, k
+    page.append(blk); rows_used += r
+flush(page, first)
 json.dump(dict(grid_sheets=n_grid, grid_frames=len(grid_idx), cut_sheets=n_cut, cuts=len(cuts), cand_sheets=n_cand, candidates=len(cand), decoded_frames=i),
           open(os.path.join(odir, f'{vid}_sheets.json'), 'w'))
 print('DONE', vid, n_grid, n_cut, n_cand, 'decoded', i)
