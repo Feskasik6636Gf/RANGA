@@ -83,8 +83,8 @@ export const SceneView: React.FC<{ scene: SceneJSON; sb: Storyboard; seed: numbe
       <AbsoluteFill style={{ filter, transform: `translate(${shx}px,${shy}px)` }}>
         <div style={{ position: 'absolute', inset: 0, filter: mono ? 'grayscale(1) contrast(1.1)' : undefined }}>
           {layer(0.35, loc.back, Math.max(dof * 1.0, 0.0), 'b')}
-          {layer(0.7, loc.mid, dof * 0.5, 'm')}
           {layer(1, loc.floor, 0, 'f')}
+          {layer(0.9, loc.mid, dof * 0.3, 'm')}
         </div>
         {layer(1, <g>
           {(scene.props || []).filter((p) => p.layer !== 'front' && t >= (p.at ?? 0) && t <= (p.at ?? 0) + (p.dur ?? 99)).map((p, i) => <PropView key={i} p={{ ...p, y: p.y ?? loc.h0 + 300 }} t={t} />)}
