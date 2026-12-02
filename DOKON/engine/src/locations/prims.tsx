@@ -20,28 +20,29 @@ export function Ellipse({ cx, cy, rx, ry, fill, ol = OL }: any) {
   return (<g><defs><radialGradient id={id} cx="35%" cy="30%" r="80%"><stop offset="0" stopColor={lighten(fill, 0.28)} /><stop offset="1" stopColor={darken(fill, 0.22)} /></radialGradient></defs><ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={`url(#${id})`} stroke={INK} strokeWidth={ol} strokeOpacity={0.5} /></g>);
 }
 
-// Пол в перспективе: клетка / доски / плитка / асфальт / трава
-export function Floor({ h0, bottom = 1500, vpx = W / 2, a, b, kind = 'checker', cols = 14, rows = 9, x0 = -900, x1 = W + 900 }: any) {
+// Пол в перспективе: клетка / доски / плитка / асфальт / трава. Виртуальный горизонт выше видимой границы пола (мягкая перспектива, без «тоннеля»)
+export function Floor({ h0, bottom = 1500, vpx = W / 2, a, b, kind = 'checker', cols = 22, rows = 11, x0 = -3200, x1 = W + 3200 }: any) {
   const polys: React.ReactNode[] = [];
-  const yAt = (i: number) => h0 + (bottom - h0) * Math.pow(i / rows, 1.85);
+  const vy = h0 - 520;
+  const dFar = (bottom - vy) / (h0 - vy);
+  const yAt = (i: number) => vy + (bottom - vy) / Math.pow(dFar, 1 - i / rows);
   const xAt = (j: number, y: number) => {
-    const t = (y - h0) / (bottom - h0);
     const xb = x0 + (x1 - x0) * (j / cols);
-    return vpx + (xb - vpx) * t;
+    return vpx + (xb - vpx) * ((y - vy) / (bottom - vy));
   };
   for (let i = 0; i < rows; i++) {
     for (let j = 0; j < cols; j++) {
       const ya = yAt(i), yb = yAt(i + 1);
-      const col = kind === 'checker' ? ((i + j) % 2 ? a : b) : kind === 'wood' ? (j % 2 ? a : b) : kind === 'tile' ? ((i + j) % 2 ? a : mix(a, b, 0.5)) : kind === 'grass' ? ((i + j) % 3 ? a : b) : (i % 2 ? a : b);
-      polys.push(<polygon key={i + '-' + j} points={`${xAt(j, ya)},${ya} ${xAt(j + 1, ya)},${ya} ${xAt(j + 1, yb)},${yb} ${xAt(j, yb)},${yb}`} fill={col} stroke={kind === 'asphalt' || kind === 'grass' ? 'none' : darken(col, 0.18)} strokeWidth={1.2} strokeOpacity={0.5} />);
+      const col = kind === 'checker' ? ((i + j) % 2 ? a : b) : kind === 'wood' ? ((j + (i % 3 === 0 ? 1 : 0)) % 2 ? a : b) : kind === 'tile' ? ((i + j) % 2 ? a : mix(a, b, 0.5)) : kind === 'grass' ? ((i + j) % 3 ? a : b) : (i % 2 ? a : mix(a, b, 0.6));
+      polys.push(<polygon key={i + '-' + j} points={`${xAt(j, ya)},${ya} ${xAt(j + 1, ya)},${ya} ${xAt(j + 1, yb)},${yb} ${xAt(j, yb)},${yb}`} fill={col} stroke={kind === 'asphalt' || kind === 'grass' ? 'none' : darken(col, 0.16)} strokeWidth={1.2} strokeOpacity={0.45} />);
     }
   }
   const id = nid('fl');
   return (
     <g>
-      <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity={0.35} /><stop offset="0.35" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#fff" stopOpacity={0.06} /></linearGradient></defs>
+      <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity={0.3} /><stop offset="0.3" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#fff" stopOpacity={0.05} /></linearGradient></defs>
       {polys}
-      <rect x={x0 - 200} y={h0} width={x1 - x0 + 400} height={bottom - h0} fill={`url(#${id})`} />
+      <rect x={x0} y={h0} width={x1 - x0} height={bottom - h0} fill={`url(#${id})`} />
     </g>
   );
 }
@@ -127,7 +128,7 @@ export function Table({ x, y, w = 360, col, topcol }: any) {
 export function Lamp({ x, y, col = '#f2c24f', glow = true, s = 1 }: any) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      {glow && <ellipse cx={0} cy={-270} rx={150} ry={150} fill={col} opacity={0.18} />}
+      {glow && <g><defs><radialGradient id="lg"><stop offset="0" stopColor={col} stopOpacity={0.45} /><stop offset="1" stopColor={col} stopOpacity={0} /></radialGradient></defs><circle cx={0} cy={-280} r={190} fill="url(#lg)" /></g>}
       <rect x={-5} y={-260} width={10} height={260} fill="#5a4a50" stroke={INK} strokeOpacity={0.5} strokeWidth={2} />
       <ellipse cx={0} cy={0} rx={46} ry={10} fill="#4a3a42" />
       <path d="M-52 -250 L-30 -330 L30 -330 L52 -250Z" fill={col} stroke={INK} strokeOpacity={0.5} strokeWidth={OL} strokeLinejoin="round" />
