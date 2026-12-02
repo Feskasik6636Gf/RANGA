@@ -1,6 +1,6 @@
 import React from 'react';
 import { Composition } from 'remotion';
-import { ModelSheet, ExprSheet, HandSheet, VisemeSheet, ActionSheet, ArmSheet, CastSheet } from './Sheets';
+import { ModelSheet, ExprSheet, HandSheet, VisemeSheet, ActionSheet, ArmSheet, CastSheet, RiskSheet } from './Sheets';
 import { Video } from './Video';
 import { Storyboard } from './types';
 import './theme';
@@ -18,5 +18,6 @@ export const Root: React.FC = () => (
     <Composition id="ActionSheet" component={ActionSheet as any} {...common} defaultProps={{ type: 'woman', actions: ['idle'] }} />
     <Composition id="ArmSheet" component={ArmSheet as any} {...common} defaultProps={{ type: 'woman', arms: ['down'] }} />
     <Composition id="CastSheet" component={CastSheet as any} {...common} defaultProps={{}} />
+    <Composition id="RiskSheet" component={RiskSheet as any} {...common} defaultProps={{ seed: 1 }} />
   </>
 );

@@ -164,3 +164,27 @@ export const CastSheet: React.FC<{ types?: string[]; over?: Record<string, Parti
     </Frame>
   );
 };
+
+// 8) Риск-лист: случайная (по seed) выборка СЛОЖНЫХ сочетаний тип × действие × ракурс × выражение × время
+export const RiskSheet: React.FC<{ seed?: number; n?: number; types?: string[] }> = ({ seed = 1, n = 24, types = Object.keys(BASE) }) => {
+  const risky = ['run', 'jump', 'facepalm', 'hide_face', 'scared', 'shout', 'sit', 'sit_lean', 'cheer', 'slump', 'turn_away', 'dance', 'argue', 'cry', 'laugh', 'tremble', 'bow', 'cross_arms', 'hands_hips', 'think', 'shrug', 'wave', 'point', 'lean_in'];
+  const yaws = [-1, -0.6, 0.6, 1, 1.8, 0.3, -0.3];
+  const emos = Object.keys(EMOTIONS);
+  let s = seed * 2654435761 % 4294967296;
+  const rnd = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
+  const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
+  const cols = 6, rows = Math.ceil(n / cols), cw = 1920 / cols, chh = 1040 / rows;
+  return (
+    <Frame>
+      <svg width={1920} height={1080} viewBox="0 0 1920 1080">
+        {Array.from({ length: n }).map((_, i) => {
+          const type = pick(types), act = pick(risky), yaw = pick(yaws), emo = pick(emos), t = 0.3 + rnd() * 1.2;
+          const spec = specOf(type);
+          const { pose } = solvePose([{ t: 0, emotion: emo, action: act, yaw } as Beat], t, type + act + i, null, { fps: 30 });
+          const x = (i % cols) * cw, y = 30 + Math.floor(i / cols) * chh;
+          return <g key={i}><View spec={spec} pose={pose} x={x + 20} y={y} h={chh - 56} uid={`rk${i}`} /><text x={x + cw / 2} y={y + chh - 22} textAnchor="middle" {...label} fontSize={15}>{type} · {act}</text><text x={x + cw / 2} y={y + chh - 4} textAnchor="middle" {...label} fontSize={13}>yaw {yaw} · {emo} · t={t.toFixed(2)}</text></g>;
+        })}
+      </svg>
+    </Frame>
+  );
+};
