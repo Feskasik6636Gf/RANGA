@@ -7,3 +7,9 @@ analysis/audio/
 __pycache__/
 analysis/frames/
 /tmp/
+
+node_modules/
+DOKON/vendor/
+DOKON/engine/out/
+*.mp4
+!skill-plan/**/*.mp4
