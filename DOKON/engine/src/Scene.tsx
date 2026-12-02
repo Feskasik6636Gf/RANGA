@@ -4,7 +4,7 @@ import { W, H, PALS } from './theme';
 import { buildLocation } from './locations/Location';
 import { Character } from './character/Character';
 import { solvePose } from './character/solve';
-import { dimsOf, CharSpec } from './character/spec';
+import { dimsOf, CharSpec, resolveSpec } from './character/spec';
 import { camAt } from './camera';
 import { SceneJSON, Storyboard, CastEntry } from './types';
 import { PropView } from './props';
@@ -41,7 +41,7 @@ export const SceneView: React.FC<{ scene: SceneJSON; sb: Storyboard; seed: numbe
   const fol = scene.camera?.follow;
   if (fol) {
     const ce = cast.find((c) => c.char === fol);
-    if (ce) { const pl = place(ce, t, loc.h0); const d = dimsOf(sb.cast[ce.char]); const headY = pl.gy - (d.legL + d.torsoH + d.headRy) * pl.s; cx += clamp((pl.wx - W / 2) * 0.85, -520, 520); cy += clamp((headY - H * 0.45) * (cam.zoom > 1.25 ? 0.9 : 0.35), -400, 300); }
+    if (ce) { const pl = place(ce, t, loc.h0); const d = dimsOf(resolveSpec(sb.cast[ce.char])); const headY = pl.gy - (d.legL + d.torsoH + d.headRy) * pl.s; cx += clamp((pl.wx - W / 2) * 0.85, -520, 520); cy += clamp((headY - H * 0.45) * (cam.zoom > 1.25 ? 0.9 : 0.35), -400, 300); }
   }
   const layer = (p: number, children: React.ReactNode, blur = 0, key?: string) => {
     const z = 1 + (cam.zoom - 1) * (0.72 + 0.28 * p);
@@ -54,7 +54,7 @@ export const SceneView: React.FC<{ scene: SceneJSON; sb: Storyboard; seed: numbe
   const dof = scene.camera?.dof ?? 0;
   // персонажи
   const chars = cast.map((c) => {
-    const spec: CharSpec = sb.cast[c.char];
+    const spec: CharSpec = resolveSpec(sb.cast[c.char]);
     const pl = place(c, t, loc.h0);
     const beats = c.beats.map((b) => ({ ...b, speak: b.speak ?? (c.speaker ? true : undefined) }));
     const { pose, swing } = solvePose(beats, t, c.char, localCues, { fps });

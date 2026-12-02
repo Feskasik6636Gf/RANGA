@@ -50,3 +50,6 @@ export const BASE: Record<string, CharSpec> = {
   elder_woman: { id: 'elder_woman', age: 'elder', build: 'normal', skin: '#e6bf9f', headShape: 'round', hair: { style: 'bun', color: '#cfcfd2' }, lashes: false, eye: '#5d7f90', top: { style: 'cardigan', color: '#8b4f6a', color2: '#e6d7c2' }, bottom: { style: 'skirt', color: '#4b4150' }, shoes: { style: 'shoe', color: '#4a3a34' }, accessories: ['glasses_round', 'wrinkles'] },
   elder_man: { id: 'elder_man', faceStyle: 'dot', age: 'elder', build: 'normal', skin: '#d9a984', headShape: 'oval', hair: { style: 'elder_thin', color: '#d4d4d6' }, eye: '#47616f', top: { style: 'shirt', color: '#7a8a5a', color2: '#e6d7c2' }, bottom: { style: 'trousers', color: '#5a4b3c' }, shoes: { style: 'shoe', color: '#3a2c26' }, accessories: ['mustache', 'glasses_square', 'wrinkles'] },
 };
+
+// спецификация из раскадровки: {base:'woman', skin:..., hair:{...}} → полный CharSpec
+export const resolveSpec = (x: any): CharSpec => (x && x.base && (BASE as any)[x.base] ? ({ ...(BASE as any)[x.base], ...x, hair: { ...(BASE as any)[x.base].hair, ...(x.hair || {}) } } as CharSpec) : x);
