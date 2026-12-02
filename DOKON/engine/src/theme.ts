@@ -31,5 +31,6 @@ export const PALS: Record<string, Pal> = {
   neon: { name: 'neon', wallTop: '#150f2e', wallBot: '#2a1a52', floorA: '#1d1440', floorB: '#150e33', skyTop: '#0a0820', skyBot: '#33177a', a1: '#ff4fa3', a2: '#35e0ff', a3: '#ffd23f', key: '#b79bff', rim: '#35e0ff', shadow: '#07041a', vign: 0.5, dark: true },
   mint: { name: 'mint', wallTop: '#d3f0e2', wallBot: '#a9dcc6', floorA: '#e6d5b0', floorB: '#d6c298', skyTop: '#6bc6e8', skyBot: '#e4f7ee', a1: '#ef6f5a', a2: '#2c7a9b', a3: '#f5c542', key: '#fffbe6', rim: '#d6fff0', shadow: '#34584c', vign: 0.25, dark: false },
   school: { name: 'school', wallTop: '#cfe0c4', wallBot: '#a7c18f', floorA: '#d8c9a5', floorB: '#c1b087', skyTop: '#6fb7ec', skyBot: '#dff2fb', a1: '#c4463a', a2: '#2f5f9a', a3: '#f0b53a', key: '#fffbe0', rim: '#f2f7c8', shadow: '#3a4a2e', vign: 0.28, dark: false },
+  noir: { name: 'noir', wallTop: '#221f24', wallBot: '#34292a', floorA: '#3f3128', floorB: '#33271f', skyTop: '#0c1022', skyBot: '#1f2a4a', a1: '#e3a93a', a2: '#8e2f2d', a3: '#4b6fa6', key: '#ffd08a', rim: '#ffe3b0', shadow: '#0c0a0e', vign: 0.5, dark: true },
   mono: { name: 'mono', wallTop: '#b9bcc2', wallBot: '#8f939b', floorA: '#6e727a', floorB: '#5c6068', skyTop: '#9ea3ab', skyBot: '#d9dbe0', a1: '#7c8088', a2: '#a3a7ae', a3: '#c9ccd2', key: '#f0f1f4', rim: '#ffffff', shadow: '#2a2c30', vign: 0.35, dark: false },
 };

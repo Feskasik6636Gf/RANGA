@@ -74,6 +74,7 @@ for i, s in enumerate(sc):
 # перекрытие cues и слов
 if words[0]['s'] > 1.5: warns.append(f"тишина в начале {words[0]['s']:.1f} с — первые 3 с должны удерживать: добавить событие")
 sb = dict(meta=meta, cast=S['cast'], scenes=sc, words=words, cues=cues)
+if S.get('concept'): sb['concept'] = S['concept']
 # расширение базовых персонажей {base:..} делает движок (specOf); здесь просто проверка наличия
 for k, v in S['cast'].items():
     if not isinstance(v, dict): errs.append(f'cast.{k}: не объект')
