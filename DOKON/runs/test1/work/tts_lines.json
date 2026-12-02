@@ -1,0 +1,68 @@
+[
+ {
+  "who": "leo",
+  "text": "Hey Mia, why the long face? It is your birthday today!",
+  "s": 0,
+  "e": 3.94
+ },
+ {
+  "who": "mia",
+  "text": "Nobody called me. Not one message. I think everyone forgot.",
+  "s": 4.26,
+  "e": 9.08
+ },
+ {
+  "who": "leo",
+  "text": "Forgot? That is impossible. Check your phone again.",
+  "s": 9.4,
+  "e": 13.38
+ },
+ {
+  "who": "mia",
+  "text": "Nothing. Zero. I walked through the whole school and nobody said a word.",
+  "s": 13.7,
+  "e": 18.75
+ },
+ {
+  "who": "leo",
+  "text": "Maybe they are planning something big.",
+  "s": 19.07,
+  "e": 21.39
+ },
+ {
+  "who": "mia",
+  "text": "Big? Leo, I am fifteen, not famous.",
+  "s": 21.71,
+  "e": 25.01
+ },
+ {
+  "who": "leo",
+  "text": "Then close your eyes. Count to ten.",
+  "s": 25.33,
+  "e": 28.25
+ },
+ {
+  "who": "mia",
+  "text": "One, two, three, four, five, six, seven, eight, nine, ten. Okay, now what?",
+  "s": 28.57,
+  "e": 36.31
+ },
+ {
+  "who": "leo",
+  "text": "Surprise! Happy birthday Mia!",
+  "s": 36.63,
+  "e": 39.33
+ },
+ {
+  "who": "mia",
+  "text": "You did all this? I thought nobody cared. I was so wrong.",
+  "s": 39.65,
+  "e": 44.06
+ },
+ {
+  "who": "leo",
+  "text": "Fifteen candles. Make a wish.",
+  "s": 44.38,
+  "e": 46.9
+ }
+]

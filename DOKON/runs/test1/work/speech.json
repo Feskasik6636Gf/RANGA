@@ -1,0 +1,419 @@
+{
+ "duration": 47.223,
+ "language": "en",
+ "engine": "whisperx(wav2vec2-align)",
+ "model": "base.en",
+ "n_words": 96,
+ "wpm": 219,
+ "median_db": -16.6,
+ "sentences": [
+  {
+   "s": 0.031,
+   "e": 1.792,
+   "text": "Hey Mia, why the long face?",
+   "words": [
+    0,
+    5
+   ],
+   "wpm": 204,
+   "loud": [],
+   "q": true,
+   "ex": false
+  },
+  {
+   "s": 2.232,
+   "e": 3.552,
+   "text": "It is your birthday today.",
+   "words": [
+    6,
+    10
+   ],
+   "wpm": 227,
+   "loud": [],
+   "q": false,
+   "ex": false
+  },
+  {
+   "s": 4.292,
+   "e": 6.773,
+   "text": "Nobody called me that one message.",
+   "words": [
+    11,
+    16
+   ],
+   "wpm": 145,
+   "loud": [],
+   "q": false,
+   "ex": false
+  },
+  {
+   "s": 7.193,
+   "e": 8.713,
+   "text": "I think everyone forgot.",
+   "words": [
+    17,
+    20
+   ],
+   "wpm": 158,
+   "loud": [],
+   "q": false,
+   "ex": false
+  },
+  {
+   "s": 9.474,
+   "e": 9.954,
+   "text": "Forgot?",
+   "words": [
+    21,
+    21
+   ],
+   "wpm": 125,
+   "loud": [],
+   "q": true,
+   "ex": false
+  },
+  {
+   "s": 10.374,
+   "e": 11.434,
+   "text": "That is impossible.",
+   "words": [
+    22,
+    24
+   ],
+   "wpm": 170,
+   "loud": [],
+   "q": false,
+   "ex": false
+  },
+  {
+   "s": 11.874,
+   "e": 12.975,
+   "text": "Check your phone again.",
+   "words": [
+    25,
+    28
+   ],
+   "wpm": 218,
+   "loud": [],
+   "q": false,
+   "ex": false
+  },
+  {
+   "s": 13.755,
+   "e": 14.215,
+   "text": "Nothing.",
+   "words": [
+    29,
+    29
+   ],
+   "wpm": 130,
+   "loud": [],
+   "q": false,
+   "ex": false
+  },
+  {
+   "s": 14.595,
+   "e": 15.075,
+   "text": "Zero.",
+   "words": [
+    30,
+    30
+   ],
+   "wpm": 125,
+   "loud": [],
+   "q": false,
+   "ex": false
+  },
+  {
+   "s": 15.415,
+   "e": 18.396,
+   "text": "I walked through the old school and nobody said a word.",
+   "words": [
+    31,
+    41
+   ],
+   "wpm": 221,
+   "loud": [],
+   "q": false,
+   "ex": false
+  },
+  {
+   "s": 19.116,
+   "e": 21.017,
+   "text": "Maybe they are planning something big.",
+   "words": [
+    42,
+    47
+   ],
+   "wpm": 189,
+   "loud": [],
+   "q": false,
+   "ex": false
+  },
+  {
+   "s": 21.717,
+   "e": 22.057,
+   "text": "Big?",
+   "words": [
+    48,
+    48
+   ],
+   "wpm": 176,
+   "loud": [],
+   "q": true,
+   "ex": false
+  },
+  {
+   "s": 22.457,
+   "e": 24.638,
+   "text": "Leo, I am 15 that famous.",
+   "words": [
+    49,
+    54
+   ],
+   "wpm": 165,
+   "loud": [],
+   "q": false,
+   "ex": false
+  },
+  {
+   "s": 25.458,
+   "e": 26.499,
+   "text": "And close your eyes.",
+   "words": [
+    55,
+    58
+   ],
+   "wpm": 231,
+   "loud": [],
+   "q": false,
+   "ex": false
+  },
+  {
+   "s": 26.999,
+   "e": 27.759,
+   "text": "Count to 10.",
+   "words": [
+    59,
+    61
+   ],
+   "wpm": 237,
+   "loud": [],
+   "q": false,
+   "ex": false
+  },
+  {
+   "s": 28.776,
+   "e": 34.363,
+   "text": "One, two, three, four, five, six, seven, eight, nine, ten.",
+   "words": [
+    62,
+    71
+   ],
+   "wpm": 107,
+   "loud": [],
+   "q": false,
+   "ex": false
+  },
+  {
+   "s": 34.803,
+   "e": 35.965,
+   "text": "Okay, now what?",
+   "words": [
+    72,
+    74
+   ],
+   "wpm": 155,
+   "loud": [],
+   "q": true,
+   "ex": false
+  },
+  {
+   "s": 36.705,
+   "e": 37.306,
+   "text": "Surprise.",
+   "words": [
+    75,
+    75
+   ],
+   "wpm": 100,
+   "loud": [],
+   "q": false,
+   "ex": false
+  },
+  {
+   "s": 37.787,
+   "e": 38.968,
+   "text": "Happy birthday, Mia.",
+   "words": [
+    76,
+    78
+   ],
+   "wpm": 152,
+   "loud": [],
+   "q": false,
+   "ex": false
+  },
+  {
+   "s": 39.669,
+   "e": 40.63,
+   "text": "You did all this.",
+   "words": [
+    79,
+    82
+   ],
+   "wpm": 250,
+   "loud": [],
+   "q": false,
+   "ex": false
+  },
+  {
+   "s": 41.051,
+   "e": 42.332,
+   "text": "I thought nobody cared.",
+   "words": [
+    83,
+    86
+   ],
+   "wpm": 187,
+   "loud": [],
+   "q": false,
+   "ex": false
+  },
+  {
+   "s": 42.752,
+   "e": 43.633,
+   "text": "I was so long.",
+   "words": [
+    87,
+    90
+   ],
+   "wpm": 272,
+   "loud": [],
+   "q": false,
+   "ex": false
+  },
+  {
+   "s": 44.454,
+   "e": 45.456,
+   "text": "Fifteen candles.",
+   "words": [
+    91,
+    92
+   ],
+   "wpm": 120,
+   "loud": [],
+   "q": false,
+   "ex": false
+  },
+  {
+   "s": 45.896,
+   "e": 46.537,
+   "text": "Make a wish.",
+   "words": [
+    93,
+    95
+   ],
+   "wpm": 281,
+   "loud": [],
+   "q": false,
+   "ex": false
+  }
+ ],
+ "pauses": [
+  {
+   "at": 1.792,
+   "dur": 0.44
+  },
+  {
+   "at": 3.552,
+   "dur": 0.74
+  },
+  {
+   "at": 5.393,
+   "dur": 0.36
+  },
+  {
+   "at": 6.773,
+   "dur": 0.42
+  },
+  {
+   "at": 8.713,
+   "dur": 0.76
+  },
+  {
+   "at": 9.954,
+   "dur": 0.42
+  },
+  {
+   "at": 11.434,
+   "dur": 0.44
+  },
+  {
+   "at": 12.975,
+   "dur": 0.78
+  },
+  {
+   "at": 14.215,
+   "dur": 0.38
+  },
+  {
+   "at": 18.396,
+   "dur": 0.72
+  },
+  {
+   "at": 21.017,
+   "dur": 0.7
+  },
+  {
+   "at": 22.057,
+   "dur": 0.4
+  },
+  {
+   "at": 24.638,
+   "dur": 0.82
+  },
+  {
+   "at": 26.499,
+   "dur": 0.5
+  },
+  {
+   "at": 27.759,
+   "dur": 1.02
+  },
+  {
+   "at": 34.363,
+   "dur": 0.44
+  },
+  {
+   "at": 35.965,
+   "dur": 0.74
+  },
+  {
+   "at": 37.306,
+   "dur": 0.48
+  },
+  {
+   "at": 38.968,
+   "dur": 0.7
+  },
+  {
+   "at": 40.63,
+   "dur": 0.42
+  },
+  {
+   "at": 42.332,
+   "dur": 0.42
+  },
+  {
+   "at": 43.633,
+   "dur": 0.82
+  },
+  {
+   "at": 45.456,
+   "dur": 0.44
+  }
+ ],
+ "notes": [],
+ "seconds": 10.8
+}
