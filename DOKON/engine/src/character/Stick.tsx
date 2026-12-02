@@ -5,7 +5,7 @@ import React from 'react';
 import { CharSpec } from './spec';
 import { Pose } from './pose';
 import { clamp, darken, lighten, mix, rad } from '../util';
-import { LightCfg } from './Character';
+import { LightCfg, Character } from './Character';
 
 function makeProj(yaw: number, pitch = 0.2) {
   const ph = rad(clamp(yaw, -2.05, 2.05) * 90), c = Math.cos(ph), s = Math.sin(ph), cp = Math.cos(pitch), sp = Math.sin(pitch);
@@ -26,7 +26,7 @@ export function stickDims(s: CharSpec): SD {
     : age === 'elder' ? { legL: 86, torsoH: 88, headR: 35, shW: 50, armU: 45, armF: 43, tw: 34, aw: 13, lw: 15, foot: 26 }
     : { legL: 100, torsoH: 100, headR: 38, shW: 54, armU: 52, armF: 50, tw: 34, aw: 14, lw: 16, foot: 30 };
   const k = (s.headSize ?? 1);
-  return { legL: B.legL * h, torsoH: B.torsoH * h, headR: B.headR * k * (0.9 + 0.1 * h), shW: B.shW * (0.85 + 0.15 * t), armU: B.armU * h, armF: B.armF * h, torsoW: B.tw * t, armW: B.aw * Math.pow(t, 0.6), legW: B.lw * Math.pow(t, 0.6), footL: B.foot, hunch: age === 'elder' ? 1 : 0, neck: 6 };
+  return { legL: B.legL * h, torsoH: B.torsoH * h, headR: B.headR * 1.12 * k * (0.9 + 0.1 * h), shW: B.shW * (0.85 + 0.15 * t), armU: B.armU * h, armF: B.armF * h, torsoW: B.tw * t, armW: B.aw * Math.pow(t, 0.6), legW: B.lw * Math.pow(t, 0.6), footL: B.foot, hunch: age === 'elder' ? 1 : 0, neck: 6 };
 }
 
 // светотень на трубке: тёмная основа → тело → блик со стороны света
@@ -72,7 +72,7 @@ function HairFront({ spec, R, dir, back }: { spec: CharSpec; R: number; dir: num
   switch (st) {
     case 'bald': case 'none': return null;
     case 'buzz': return <path d={`M${-R * 0.98} -${R * 0.12} A${R} ${R} 0 0 1 ${R * 0.98} -${R * 0.12} Q0 -${R * 0.62} ${-R * 0.98} -${R * 0.12} Z`} fill={c} opacity={0.85} />;
-    case 'crop': case 'short': return <g><path d={`M${-R * 1.02} ${R * 0.05} A${R * 1.02} ${R * 1.02} 0 0 1 ${R * 1.02} ${R * 0.05} Q${R * 0.5} -${R * 0.45} ${-R * 0.1} -${R * 0.42} Q${-R * 0.7} -${R * 0.4} ${-R * 1.02} ${R * 0.05} Z`} fill={c} />{hl}</g>;
+    case 'crop': case 'short': return <g><path d={`M${-R * 0.99} -${R * 0.18} A${R} ${R} 0 0 1 ${R * 0.99} -${R * 0.18} Q${R * 0.55} -${R * 0.7} ${R * 0.05} -${R * 0.62} Q${-R * 0.5} -${R * 0.55} ${-R * 0.99} -${R * 0.18} Z`} fill={c} />{hl}</g>;
     case 'spiky': return <g><path d={dome(0.5, 0.05)} fill={c} />{[-0.8, -0.4, 0, 0.4, 0.8].map((k, i) => <path key={i} d={`M${k * R - R * 0.2} ${-R * (0.86 - Math.abs(k) * 0.3)} L${k * R + (i - 2) * R * 0.06} ${-R * (1.5 - Math.abs(k) * 0.35)} L${k * R + R * 0.2} ${-R * (0.86 - Math.abs(k) * 0.3)} Z`} fill={c} />)}</g>;
     case 'mohawk': return <g>{[-0.5, -0.25, 0, 0.25, 0.5].map((k, i) => <path key={i} d={`M${k * R - R * 0.14} ${-R * 0.85} L${k * R} ${-R * (1.7 - Math.abs(k) * 0.5)} L${k * R + R * 0.14} ${-R * 0.85} Z`} fill={c} />)}</g>;
     case 'bun': return <g><circle cx={dir === 0 ? 0 : -dir * R * 0.3} cy={-R * 1.12} r={R * 0.42} fill={c} /><path d={dome(0.55)} fill={c} />{hl}</g>;
@@ -105,10 +105,10 @@ function Head({ spec, d, p, uid, dir, back, light }: { spec: CharSpec; d: SD; p:
       <circle cx={0} cy={0} r={R} fill={`url(#${g})`} />
       {glow && <circle cx={0} cy={0} r={R} fill={lighten(body, 0.5)} opacity={0.22} />}
       {/* ухо в профиле */}
-      {dir !== 0 && !back && <ellipse cx={-dir * R * 0.18} cy={R * 0.12} rx={R * 0.14} ry={R * 0.2} fill={darken(body, 0.15)} opacity={0.7} />}
+      {dir !== 0 && !back && <ellipse cx={-dir * R * 0.18} cy={R * 0.12} rx={R * 0.14} ry={R * 0.2} fill={darken(body, 0.2)} opacity={0.3} />}
       <g transform={`translate(${hx} 0)`}>
         <HairFront spec={spec} R={R} dir={dir} back={back} />
-        {!back && acc.includes('beard') && <path d={`M${-R * 0.92} ${R * 0.05} Q${-R * 0.9} ${R * 1.0} 0 ${R * 1.02} Q${R * 0.9} ${R * 1.0} ${R * 0.92} ${R * 0.05} Q${R * 0.6} ${R * 0.45} 0 ${R * 0.42} Q${-R * 0.6} ${R * 0.45} ${-R * 0.92} ${R * 0.05} Z`} fill={spec.hair.color} />}
+        {!back && acc.includes('beard') && <path d={`M${-R * 0.92} ${R * 0.05} Q${-R * 0.9} ${R * 1.0} 0 ${R * 1.02} Q${R * 0.9} ${R * 1.0} ${R * 0.92} ${R * 0.05} Q${R * 0.7} ${R * 0.62} 0 ${R * 0.6} Q${-R * 0.7} ${R * 0.62} ${-R * 0.92} ${R * 0.05} Z`} fill={spec.hair.color} />}
         {!back && acc.includes('stubble') && <path d={`M${-R * 0.9} ${R * 0.2} Q0 ${R * 1.15} ${R * 0.9} ${R * 0.2} Q0 ${R * 0.7} ${-R * 0.9} ${R * 0.2} Z`} fill="#000" opacity={0.22} />}
         {!back && acc.includes('mustache') && <path d={`M${-R * 0.42} ${R * 0.38} Q0 ${R * 0.2} ${R * 0.42} ${R * 0.38} Q0 ${R * 0.5} ${-R * 0.42} ${R * 0.38} Z`} fill={spec.hair.color} />}
         {eyes && (
@@ -264,3 +264,5 @@ export const StickCharacter: React.FC<Props> = ({ spec, pose: p, uid, light = { 
     </g>
   );
 };
+
+export const Fig: React.FC<Props> = (props) => (props.spec.look === 'toon' ? <Character {...props} /> : <StickCharacter {...props} />);

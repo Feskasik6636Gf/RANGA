@@ -1,14 +1,15 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { BASE, CharSpec, dimsOf } from './character/spec';
-import { Character, Hand } from './character/Character';
+import { BASE, CharSpec, dimsOf, resolveSpec } from './character/spec';
+import { Hand } from './character/Character';
+import { Fig } from './character/Stick';
 import { DEFAULT_POSE, EMOTIONS, HANDS, VISEMES, Pose, applyArmPreset, applyHandPreset, mouthFromViseme } from './character/pose';
 import { solvePose, Beat } from './character/solve';
 
 const BG = 'linear-gradient(160deg,#dfe6ee,#b9c7d6)';
 const label = { fontFamily: 'Rubik, Arial', fontWeight: 700, fontSize: 22, fill: '#2a1a2e' } as const;
 
-export const specOf = (t: string, over?: Partial<CharSpec>): CharSpec => ({ ...(BASE[t] || BASE.woman), ...over } as CharSpec);
+export const specOf = (t: string, over?: Partial<CharSpec>): CharSpec => resolveSpec({ base: t, ...over });
 
 function Frame({ children }: { children: React.ReactNode }) {
   return <AbsoluteFill style={{ background: BG }}>{children}</AbsoluteFill>;
@@ -19,7 +20,7 @@ export function View({ spec, pose, x, y, h, uid, vb }: { spec: CharSpec; pose: P
   const k = h / full[3];
   return (
     <svg x={x} y={y} width={full[2] * k} height={h} viewBox={full.join(' ')} overflow="hidden">
-      <Character spec={spec} pose={pose} uid={uid} showGround />
+      <Fig spec={spec} pose={pose} uid={uid} showGround />
     </svg>
   );
 }
@@ -146,7 +147,7 @@ export const ArmSheet: React.FC<{ type: string; arms: string[]; yaw?: number; ha
 };
 
 // 7) Весь каст: 8 базовых типов, спереди и 3/4
-export const CastSheet: React.FC<{ types?: string[]; over?: Record<string, Partial<CharSpec>> }> = ({ types = Object.keys(BASE), over = {} }) => {
+export const CastSheet: React.FC<{ types?: string[]; over?: Record<string, Partial<CharSpec>> }> = ({ types = Object.keys(BASE).slice(0, 5), over = {} }) => {
   const cw = 1920 / types.length;
   return (
     <Frame>
@@ -154,8 +155,8 @@ export const CastSheet: React.FC<{ types?: string[]; over?: Record<string, Parti
         {types.map((t, i) => {
           const spec = specOf(t, over[t]);
           return <g key={t}>
-            <View spec={spec} pose={P({ yaw: 0.0 })} x={i * cw + 5} y={60} h={480} uid={`c0${i}`} vb={[-130, -420, 260, 450]} />
-            <View spec={spec} pose={P({ yaw: 0.55, tilt: 2 })} x={i * cw + 5} y={540} h={480} uid={`c1${i}`} vb={[-130, -420, 260, 450]} />
+            <View spec={spec} pose={P({ yaw: 0.0 })} x={i * cw + 5} y={60} h={480} uid={`c0${i}`} vb={[-150, -440, 300, 470]} />
+            <View spec={spec} pose={P({ yaw: 0.55, tilt: 2 })} x={i * cw + 5} y={540} h={480} uid={`c1${i}`} vb={[-150, -440, 300, 470]} />
             <text x={i * cw + cw / 2} y={50} textAnchor="middle" {...label} fontSize={24}>{t}</text>
           </g>;
         })}

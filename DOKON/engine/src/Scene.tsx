@@ -2,7 +2,7 @@ import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 import { W, H, PALS } from './theme';
 import { buildLocation } from './locations/Location';
-import { Character } from './character/Character';
+import { Fig } from './character/Stick';
 import { solvePose } from './character/solve';
 import { dimsOf, CharSpec, resolveSpec } from './character/spec';
 import { camAt } from './camera';
@@ -58,6 +58,7 @@ export const SceneView: React.FC<{ scene: SceneJSON; sb: Storyboard; seed: numbe
     const pl = place(c, t, loc.h0);
     const beats = c.beats.map((b) => ({ ...b, speak: b.speak ?? (c.speaker ? true : undefined) }));
     const { pose, swing } = solvePose(beats, t, c.char, localCues, { fps });
+    pose.glow = c.glow ? 1 : 0; pose.speakAmt = pose.mH || 0;
     // моргание/поворот при перемещении: yaw из направления движения
     if (c.path && c.path.length > 1) { const pl2 = place(c, t + 0.1, loc.h0); const dx = pl2.wx - pl.wx; if (Math.abs(dx) > 0.6 && beats.every((b) => b.yaw === undefined)) pose.yaw = clamp(dx / 4, -1, 1) * 0.95; }
     return { c, spec, pl, pose, swing };
@@ -95,7 +96,7 @@ export const SceneView: React.FC<{ scene: SceneJSON; sb: Storyboard; seed: numbe
                 <ellipse cx={0} cy={4} rx={72 * d.scale} ry={14} fill={pal.shadow} opacity={0.38} />
                 <ellipse cx={0} cy={4} rx={46 * d.scale} ry={8} fill="#000" opacity={0.2} />
                 {pose.sit > 0.0 || pose.lR_b1 > 60 ? <g><rect x={-62} y={-d.legL * 0.5 - 12} width={124} height={22} rx={8} fill={pal.a1} stroke="#2a1a2e" strokeOpacity={0.5} strokeWidth={3} /><rect x={-50} y={-d.legL * 0.5 + 8} width={12} height={d.legL * 0.5 - 8} fill={darken(pal.a1, 0.3)} /><rect x={38} y={-d.legL * 0.5 + 8} width={12} height={d.legL * 0.5 - 8} fill={darken(pal.a1, 0.3)} /></g> : null}
-                <Character spec={spec} pose={pose} uid={`${scene.id}${c.char}${i}`} light={{ dir: loc.light.dir, rim: pal.rim }} hairSwing={swing} />
+                <Fig spec={spec} pose={pose} uid={`${scene.id}${c.char}${i}`} light={{ dir: loc.light.dir, rim: pal.rim }} hairSwing={swing} />
               </g>
             );
           })}

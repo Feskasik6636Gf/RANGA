@@ -9,7 +9,7 @@ export type CastEntry = {
   char: string; x: number; depth?: number; scale?: number; yaw?: number;
   path?: { t: number; x: number; depth?: number; ease?: string }[];
   beats: Beat[];
-  chair?: boolean; speaker?: boolean;
+  chair?: boolean; speaker?: boolean; glow?: boolean;
 };
 export type PropSpec = { type: string; x: number; y?: number; scale?: number; rot?: number; text?: string; color?: string; layer?: 'mid' | 'front'; at?: number; dur?: number };
 export type OverlaySpec = { type: string; at: number; dur: number; [k: string]: any };
