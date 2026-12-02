@@ -19,6 +19,13 @@ fps_frac = Fraction(sd['fps_frac']); fps = float(fps_frac); fpsN = int(round(fps
 cuts = pd.read_csv(os.path.join(mdir, f'{vid}_cuts.csv'))
 cuts = cuts[cuts.confident].reset_index(drop=True)
 cand = pd.read_csv(os.path.join(mdir, f'{vid}_candidates.csv'))
+# массовый периодический шаблон (дубли кадров через равный шаг = каденция 24->30 и т.п.):
+# в листы попадает ровная выборка 24 примеров, полный список остаётся в CSV
+_d = cand[cand.type.str.startswith('дубль')]
+if len(_d) > 40:
+    keep = set(_d.index[np.linspace(0, len(_d) - 1, 24).round().astype(int)])
+    cand = cand[~cand.type.str.startswith('дубль') | cand.index.isin(keep)].reset_index(drop=True)
+    open(os.path.join(odir, f'{vid}_cand_sampling.txt'), 'w').write(f'дубль кадра посреди движения: {len(_d)} кандидатов, в листах выборка 24 (ровно по времени); полный список в metrics/{vid}_candidates.csv\n')
 for d in ('grid', 'cuts', 'cand'):
     os.makedirs(os.path.join(odir, d), exist_ok=True)
 
