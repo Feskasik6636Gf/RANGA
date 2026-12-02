@@ -1,0 +1,35 @@
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "index": 0,
+            "codec_name": "vp9",
+            "profile": "Profile 0",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "color_space": "smpte170m",
+            "color_transfer": "bt709",
+            "color_primaries": "bt470bg",
+            "r_frame_rate": "16861/562",
+            "avg_frame_rate": "16861/562"
+        },
+        {
+            "index": 1,
+            "codec_name": "opus",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0"
+        }
+    ],
+    "format": {
+        "duration": "1118.941000",
+        "size": "370839775",
+        "bit_rate": "2651362"
+    }
+}

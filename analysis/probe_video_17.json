@@ -1,0 +1,40 @@
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "index": 0,
+            "codec_name": "h264",
+            "profile": "High",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "color_space": "smpte170m",
+            "color_transfer": "bt709",
+            "color_primaries": "bt470bg",
+            "r_frame_rate": "30/1",
+            "avg_frame_rate": "30/1",
+            "bit_rate": "1562709",
+            "nb_frames": "16908"
+        },
+        {
+            "index": 1,
+            "codec_name": "aac",
+            "profile": "LC",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "bit_rate": "128001",
+            "nb_frames": "24275"
+        }
+    ],
+    "format": {
+        "duration": "563.664399",
+        "size": "119655145",
+        "bit_rate": "1698246"
+    }
+}
