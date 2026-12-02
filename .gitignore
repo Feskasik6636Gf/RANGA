@@ -5,3 +5,5 @@ analysis/metrics/
 analysis/logs/
 analysis/audio/
 __pycache__/
+analysis/frames/
+/tmp/
