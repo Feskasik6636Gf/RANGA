@@ -35,6 +35,7 @@ export const SceneView: React.FC<{ scene: SceneJSON; sb: Storyboard; seed: numbe
   const pal = loc.pal;
   const cam = camAt(scene.camera, t, dur, seed);
   const cast = scene.cast || [];
+  const localCues = React.useMemo(() => sb.cues.filter((q) => q.end > scene.start - 0.1 && q.start < scene.end + 0.5).map((q) => ({ ...q, start: q.start - scene.start, end: q.end - scene.start })), [sb.cues, scene.start, scene.end]);
   // слежение камеры за персонажем
   let cx = cam.x, cy = cam.y;
   const fol = scene.camera?.follow;
@@ -55,9 +56,8 @@ export const SceneView: React.FC<{ scene: SceneJSON; sb: Storyboard; seed: numbe
   const chars = cast.map((c) => {
     const spec: CharSpec = sb.cast[c.char];
     const pl = place(c, t, loc.h0);
-    const cues = c.speaker ? sb.cues : null;
-    const beats = c.beats.map((b) => ({ ...b, speak: b.speak ?? (c.speaker ? undefined : false) }));
-    const { pose, swing } = solvePose(beats, t, c.char, cues, { fps });
+    const beats = c.beats.map((b) => ({ ...b, speak: b.speak ?? (c.speaker ? true : undefined) }));
+    const { pose, swing } = solvePose(beats, t, c.char, localCues, { fps });
     // моргание/поворот при перемещении: yaw из направления движения
     if (c.path && c.path.length > 1) { const pl2 = place(c, t + 0.1, loc.h0); const dx = pl2.wx - pl.wx; if (Math.abs(dx) > 0.6 && beats.every((b) => b.yaw === undefined)) pose.yaw = clamp(dx / 4, -1, 1) * 0.95; }
     return { c, spec, pl, pose, swing };
