@@ -16,6 +16,13 @@ export type CharSpec = {
   accessories?: string[];  // glasses_round, glasses_square, beanie, cap, headphones, scarf, backpack, beard, stubble, mustache, freckles, earrings, bandage, wrinkles, bow
   accent?: string;
   faceStyle?: 'big' | 'dot';   // big — большие глаза с ресницами, dot — глаза-точки
+  // ---- стиль «stick» (силуэтные фигуры с шарообразной головой): цвет тела и пропорции задают узнаваемость
+  look?: 'stick' | 'toon';
+  body?: string;           // цвет тела/головы (главный признак различия)
+  height?: number;         // 0.7..1.2 — множитель роста
+  thick?: number;          // 0.8..1.6 — толщина тела/конечностей
+  headSize?: number;       // 0.85..1.25 — множитель головы
+  face?: 'none' | 'eyes';  // по умолчанию без лица (как у референса)
 };
 
 export type Dims = {
