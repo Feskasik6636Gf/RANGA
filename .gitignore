@@ -13,3 +13,5 @@ DOKON/vendor/
 DOKON/engine/out/
 *.mp4
 !skill-plan/**/*.mp4
+videos/
+*.npy
