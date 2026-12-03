@@ -136,7 +136,7 @@ function frameLayers(shot,B,t){const C=B.st.C;let act='',world='',screen='',camF
   if(kind==='title'){const sc=A.ease(d/.25)*(1+.2*Math.sin(Math.min(1,d/.25)*Math.PI));screen+=`<g transform="translate(${W/2},${opt.y??220}) scale(${sc.toFixed(3)}) rotate(${opt.rot??-3})"><text text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="${opt.size??110}" fill="${opt.color??'#ffd24a'}" stroke="#0d0b12" stroke-width="7" paint-order="stroke">${str}</text></g>`;}
   if(kind==='label'){const c=ctxs[opt.actor]||defCtx;world+=`<g transform="translate(${f(c.hx+90)},${f(c.hy-120)})"><path d="M0,0 L-50,60" stroke="#fff" stroke-width="4"/><rect x="-6" y="-44" width="${str.length*22+30}" height="48" rx="10" fill="#e3232c" stroke="#0d0b12" stroke-width="3"/><text x="${(str.length*22+30)/2-6}" y="-11" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="30" fill="#fff">${str}</text></g>`;}}
  // camera
- const cam=shot.camera||{};const D=shot.dur;const k=cam.ease==='linear'?t/D:ease(t/D);
+ const cam=shot.close?{follow:shot.close,zoom:[1.7,1.9],...(shot.camera||{})}:(shot.camera||{});const D=shot.dur;const k=cam.ease==='linear'?t/D:ease(t/D);
  const amt=Math.max(.04,Math.min(.14,.03*D)),mv=cam.move??'push';
  const Z0=cam.zoom||(mv==='pull'?[1+amt*1.2,1]:mv==='hold'?[1.02,1.02]:mv==='punch'?[1,1+Math.min(.25,amt*2.2)]:mv==='track'?[1.12,1.12+amt*.5]:[1,1+amt]);
  const z=Math.max(1,lerp(...Z0,k)*camFx.scale);
