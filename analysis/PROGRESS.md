@@ -5,3 +5,8 @@
 - [x] Контактные листы 1 кадр/сек: analysis/sheets/ (83 листа)
 - [ ] Этап 4: визуальный осмотр субагентами → analysis/findings/video_0N_visual.md (A: v1,v3; B: v2,v4,v5)
 - [ ] Отчёты analysis/reports/video_0N.md, FINAL.md
+
+## Обновление: ВСЕ этапы завершены
+- Визуальный осмотр (2 субагента): analysis/findings/video_0N_visual.md — 100% секунд на листах.
+- Отчёты: analysis/reports/video_01..05.md; итог: analysis/FINAL.md.
+- Итог: A=2 (v01 худи 05:14; v05 пузырь 10:30), B=11, C=9; критичных/серьёзных нет.
