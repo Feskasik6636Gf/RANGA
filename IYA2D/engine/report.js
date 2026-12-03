@@ -22,6 +22,12 @@ function report(project,TL){const items=TL.items,total=TL.total,n=items.length,L
  add('Нижние субтитры',project.captions?'включены':'выключены',!project.captions||project.captions.force===true,'выключены (текст в пузырях)');
  add('Плашка подписки',project.cta?'есть':'нет',!!project.cta||total<90,'≈2:10 и в конце');
  const ins=items.filter(i=>i.shot.insert).length;add('Вставки (телефон/ТВ/счётчик…)',String(ins),ins>=Math.floor(total/90)||total<60,'≥ 1 на 1.5 мин');
+ const longStill=items.filter(({shot})=>{const c=shot.camera||{};return shot.dur>4&&(c.move==='hold'||(c.zoom&&Math.abs(c.zoom[1]-c.zoom[0])<.015&&!c.pan&&!c.follow));}).length;
+ add('Статичные планы > 4 с',String(longStill),longStill===0,'0 (в каждом длинном шоте камера движется)');
+ const setUse=[];let repeats=0;items.forEach(({shot,start})=>{const k=typeof shot.set==='string'?shot.set:null;if(!k)return;if(setUse.some(u=>u.k===k&&start-u.t<180&&u.i<items.indexOf(items.find(x=>x.shot===shot))-1))repeats++;setUse.push({k,t:start,i:items.indexOf(items.find(x=>x.shot===shot))});});
+ add('Повтор локации в пределах 3 мин (не подряд)',String(repeats),repeats<=Math.ceil(n/12),'меньше, чем 1 на 12 шотов');
+ const small=items.reduce((a,{shot})=>a+(shot.texts||[]).filter(t=>t[4]&&t[4].size&&t[4].size<24).length,0);
+ add('Текст мельче 24 px',String(small),small===0,'0 (читается на телефоне)');
  return R;}
 function print(R){let s='\n=== IYA2D отчёт качества ===\n';for(const r of R)s+=`${r.ok?'OK  ':'WARN'}  ${r.name}: ${r.val}   (цель: ${r.goal})\n`;s+=`Итог: ${R.filter(r=>r.ok).length}/${R.length} в норме\n`;return s;}
 module.exports={report,print};

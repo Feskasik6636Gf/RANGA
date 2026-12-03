@@ -25,7 +25,7 @@ function speech(c,str,d,dur,shown,o={}){
  const size=o.size??34, words=String(str).split(/\s+/).filter(Boolean), lines=wrap(words,size,o.maxW??560);
  const lw=Math.max(...lines.map(l=>tw(l.join(' '),size))), bw=Math.max(150,lw+56), bh=lines.length*size*1.22+34;
  let x=c.hx+(o.dx??(c.hx>W*.62?-bw*.55:bw*.25)), y=c.hy-(o.dy??170);
- x=cl(x,bw/2+30,W-bw/2-30);y=cl(y,bh+30,H-60);
+ x=cl(x,bw/2+72,W-bw/2-72);y=cl(y,bh+54,H-72);
  const sc=d<.14?.86+.14*back(d/.14):1, tx=cl(c.hx-x,-bw/2+30,bw/2-40);
  let k=0,tl='';lines.forEach((l,i)=>{const vis=l.map(w=>(k++<shown)?esc(w):'').filter(Boolean).join(' ');
   tl+=`<text x="${f(-bw/2+28)}" y="${f(-bh+28+size*.8+i*size*1.22)}" font-family="${FONT}" font-weight="bold" font-size="${size}" fill="#111">${vis}</text>`;});

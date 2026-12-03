@@ -30,6 +30,8 @@ function head(x,y,o){ // x,y = head centre; o.s scale
   <path d="${HP}" fill="none" stroke="${o.key??'#ffe0b0'}" stroke-width="${7*s}" transform="translate(${6*s},${4*s})" opacity=".16"/>
  </g>`;
  out+=`<path d="${HP}" fill="none" stroke="${OL}" stroke-width="${3*s}" stroke-linejoin="round"/>`;
+ // контровой свет: тонкая светлая дуга по краю головы, чтобы чёрное лицо не сливалось с тёмным фоном
+ {const rc=uid('rc');out+=`<defs><clipPath id="${rc}"><path d="${HP}"/></clipPath></defs><g clip-path="url(#${rc})"><path d="${HP}" fill="none" stroke="${rim}" stroke-width="${5*s}" transform="translate(${3*s},${2.5*s})" opacity="${o.rimOp??.62}"/><ellipse cx="${x-rw*.08}" cy="${y+rh*.12}" rx="${rw*.62}" ry="${rh*.5}" fill="#8a7aa8" opacity=".10"/></g>`;}
  // specular
  out+=`<ellipse cx="${x-rw*.42}" cy="${y-rh*.52}" rx="${rw*.32}" ry="${rh*.18}" fill="url(#${sp})" transform="rotate(-24 ${x-rw*.42} ${y-rh*.52})"/>`;
  // face
@@ -197,7 +199,7 @@ function bodyCore(o){ // full character, feet at (X,G)
  out+=`<defs><linearGradient id="${tg}" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="${c.topL}"/><stop offset=".5" stop-color="${c.top}"/><stop offset="1" stop-color="${c.topS}"/></linearGradient><clipPath id="${tc}"><path d="${T}"/></clipPath></defs>`;
  // back arm
  const A=o.arms??[[0,0],[0,0]];
- const AW=F.arm*s;let RH=null;const arm=(sx,a)=>{const x0=X+sx*(tw-8*s), y0=sh+24*s, ex=x0+sx*(14+a[0])*s, rw8=Math.max(0,Math.min(1,1+a[3]/60)), ey=y0+(52*(o.torsoL??1)*(1+(ARML-1)*rw8)+a[1])*s, hx=x0+sx*(10+a[2])*s, hy=y0+(100*(o.torsoL??1)*(1+(ARML-1)*rw8)+a[3]-(ARML>1?(1-rw8)*(o.handLift??42):0))*s;if(sx===1)RH=[hx,hy+8*s];
+ const AW=F.arm*s;let RH=null;const arm=(sx,a)=>{let x0=X+sx*(tw-8*s), y0=sh+24*s, ex=x0+sx*(14+a[0])*s, rw8=Math.max(0,Math.min(1,1+a[3]/60)), ey=y0+(52*(o.torsoL??1)*(1+(ARML-1)*rw8)+a[1])*s, hx=x0+sx*(10+a[2])*s, hy=y0+(100*(o.torsoL??1)*(1+(ARML-1)*rw8)+a[3]-(ARML>1?(1-rw8)*(o.handLift??42):0))*s;{const reach=(150*(o.torsoL??1)*Math.max(1,ARML))*s,dx_=hx-x0,dy_=hy-y0,dl=Math.hypot(dx_,dy_);if(dl>reach){const k_=reach/dl;hx=x0+dx_*k_;hy=y0+dy_*k_;}}if(sx===1)RH=[hx,hy+8*s];
   return `<path d="M${x0},${y0} Q${ex},${ey} ${hx},${hy}" stroke="${OL}" stroke-width="${AW+6*s}" fill="none" stroke-linecap="round"/><path d="M${x0},${y0} Q${ex},${ey} ${hx},${hy}" stroke="${c.top}" stroke-width="${AW}" fill="none" stroke-linecap="round"/>
    <path d="M${x0-sx*4*s},${y0+6*s} Q${ex-sx*4*s},${ey} ${hx-sx*3*s},${hy-10*s}" stroke="${sx<0?c.topL:c.topS}" stroke-width="${6*s}" fill="none" stroke-linecap="round" opacity=".7"/>
    <path d="M${ex-sx*AW*.35},${ey-6*s} q${sx*AW*.3},${5*s} ${sx*AW*.6},${2*s} M${ex-sx*AW*.3},${ey+5*s} q${sx*AW*.25},${4*s} ${sx*AW*.5},${1*s}" stroke="${OL}" stroke-width="${2.2*s}" fill="none" opacity=".5" stroke-linecap="round"/>
