@@ -4,7 +4,7 @@ const path=require('path');const fs=require('fs');const {chromium}=require('play
 const D=require('./director.js');const {W,H}=D;
 const args=process.argv.slice(2);const dir=path.resolve(args[0]);const opt=k=>{const i=args.indexOf(k);return i>=0?args[i+1]:null;};
 const project=require(path.join(dir,'project.js'));const FPS=project.fps||30;
-const TL=D.timeline(project);const N=Math.round(TL.total*FPS);
+require('./bean.js').setStyle(project.style);const TL=D.timeline(project);const N=Math.round(TL.total*FPS);
 const build=path.join(dir,'build');fs.mkdirSync(path.join(build,'frames'),{recursive:true});
 if(args.includes('--events')){
  const ev=[],amb=[];for(const {shot,start} of TL.items){const B={};for(const e of D.shotEvents(shot,B))ev.push([+(start+e[0]).toFixed(3),e[1],e[2],e[3]??0]);

@@ -150,8 +150,10 @@ function hand(x,y,s,rot,col,colL,pose='relax',side=1){
  return {back:`<g transform="translate(${x},${y}) rotate(${rot})">${back}</g>`,front:`<g transform="translate(${x},${y}) rotate(${rot})">${front}</g>`};}
 
 const FIG={boy:{sh:60,wa:56,hip:62,leg:24,arm:24},girl:{sh:50,wa:42,hip:58,leg:20,arm:20,bust:1},chubby:{sh:62,wa:80,hip:72,leg:30,arm:28,belly:1},muscle:{sh:84,wa:56,hip:58,leg:28,arm:32,pecs:1},slim:{sh:52,wa:46,hip:50,leg:19,arm:19}};
+let STYLE='';function setStyle(v){STYLE=v||'';}
 function body(o){ if(o.lie){const {lie,...r}=o;const s=o.s??1;return `<g transform="rotate(${lie>0?-90:90} ${o.x} ${o.y-8*s}) translate(0,${-40*s})">${bodyCore({...r,cast:[0,0]})}</g>`;} return bodyCore(o);}
 function bodyCore(o){ // full character, feet at (X,G)
+ if((o.style||STYLE)==='tube')return require('./tube.js').body(o);
  const s=o.s??1, X=o.x, G=o.y, c=o.c; let out='';
  const F={...FIG[o.fig||'boy']}; const wf=o.wide??1; F.sh*=wf*(o.fsh??1);F.wa*=wf*(o.fwa??1);F.hip*=wf*(o.fhip??1); const LIMB=o.limb??1; F.leg*=LIMB; F.arm*=LIMB; const ARML=o.armL??1;
  const blur=uid('bl');
@@ -525,4 +527,4 @@ Object.assign(ACC,{
  headband:(x,y,s)=>`<path d="M${x-82*s},${y-34*s} Q${x},${y-62*s} ${x+82*s},${y-34*s} L${x+82*s},${y-18*s} Q${x},${y-46*s} ${x-82*s},${y-18*s}Z" fill="#ff5fae" stroke="${OL}" stroke-width="${2.4*s}"/><path d="M${x-40*s},${y-48*s} l${6*s},${14*s} M${x+4*s},${y-52*s} l${6*s},${14*s} M${x+46*s},${y-46*s} l${6*s},${14*s}" stroke="#fff" stroke-width="${3*s}" opacity=".8"/>`,
 });
 
-module.exports={head,body,HAIR,OUT,ACC,AGE,ageBody,OL,rnd,hand};
+module.exports={setStyle,head,body,HAIR,OUT,ACC,AGE,ageBody,OL,rnd,hand};
